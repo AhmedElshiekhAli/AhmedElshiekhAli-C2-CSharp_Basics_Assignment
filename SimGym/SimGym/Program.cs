@@ -21,7 +21,87 @@
             string[] name = new string[8];
             PlanType[]plan= new PlanType[8];
             DateOnly?[] dateEnd=new DateOnly?[8];
+            
+            name[0] = "Mona";
+            plan[0] = PlanType.Monthly;
+            dateEnd[0] = new DateOnly(2027, 1, 9);
 
+            
+            name[1] = "Omar";
+            plan[1] = PlanType.Monthly;
+            dateEnd[1] = null;
+
+            
+            name[2] = "Sara";
+            plan[2] = PlanType.Vip;
+            dateEnd[2] = new DateOnly(2027, 6, 28);
+
+            
+            name[3] = "Ali";
+            plan[3] = PlanType.Monthly;
+            dateEnd[3] = new DateOnly(2026, 12, 25);
+
+            
+            name[4] = "Huda";
+            plan[4] = PlanType.Yearly;
+            dateEnd[4] = new DateOnly(2026, 12, 30);
+
+           
+            name[5] = "Adel";
+            plan[5] = PlanType.Yearly;
+            dateEnd[5] = new DateOnly(2027, 3, 1);
+
+            
+            name[6] = "Salma";
+            plan[6] = PlanType.Vip;
+            dateEnd[6] = new DateOnly(2026, 11, 30);
+
+            
+            name[7] = "Hany";
+            plan[7] = PlanType.Monthly;
+            dateEnd[7] = null;
+            //------------------------------
+            Console.WriteLine("THE DOOR");
+            int inside = 0;
+            int entered = 0;
+            int refused = 0;
+            int capacity = 4;
+
+            for (int j = 0; j < name.Length; j++)
+            {
+                if (inside == capacity)
+                {
+                    Console.WriteLine("The gym is full");
+                    break;
+                }
+
+                int i = j;
+
+                if (dateEnd[i] is null)
+                {
+                    Console.WriteLine($"{name[i]}: no subscription");
+                    refused++;
+                    continue;
+                }
+
+                int daysLeft = dateEnd[i]!.Value.DayNumber - today.DayNumber;
+
+                if (daysLeft >= 0)
+                {
+                    Console.WriteLine($"{name[i]}: welcome, {daysLeft} days left");
+                    inside++;
+                    entered++;
+                }
+                else
+                {
+                    Console.WriteLine($"{name[i]}: ended {Math.Abs(daysLeft)} days ago");
+                    refused++;
+                }
+            }
+
+            int waiting = name.Length - entered - refused;
+
+            Console.WriteLine($"Entered {entered}, refused {refused}, waiting {waiting}");
         }
         public static DateOnly GetToday()
         {
